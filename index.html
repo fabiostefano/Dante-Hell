@@ -118,7 +118,7 @@ function startLevel(ph,train){L=createLevel(ph,train);P=newPlayer();G.phase=ph;G
  else for(let x=360;x<L.len-480;x+=ri(240,380))L.pl.push({x,y:GY-ri(36,56),w:ri(44,72)})}
 const sch=(f,fn)=>L.sch.push({t:f,fn});
 function spawnP(x,y,n,cols,spd,g,life){for(let i=0;i<n;i++){const a=rnd(0,6.283),s=rnd(.3,1)*spd;L.pt.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-.4,g:g||0,life:life+ri(0,8),max:life+8,c:cols[ri(0,cols.length-1)],s:Math.random()<.3?2:1})}}
-const shoot=(x,y,vx,vy,o)=>L.eb.push(Object.assign({x,y,vx,vy,r:3,g:0,life:420,c:'#ff7a1a'},o||{}));
+const shoot=(x,y,vx,vy,o)=>L.eb.push(Object.assign({x,y,vx,vy,r:3,g:0,life:420,c:'#ff7a1a',dmg:1},o||{}));
 
 /* ---------- INIMIGOS ---------- */
 const ET={imp:{w:10,h:14,hp:1,pts:100},bat:{w:12,h:10,hp:1,pts:150},brute:{w:18,h:26,hp:5,pts:400},spit:{w:14,h:16,hp:3,pts:300},wraith:{w:12,h:18,hp:2,pts:250}};
@@ -206,7 +206,7 @@ function updBoss(){const b=L.boss;if(!b)return;
 function bossDie(b){b.dead=1;b.die=0;G.score+=b.pts;for(const e of L.en){if(!e.dead){e.dead=1;spawnP(e.x,e.y-8,8,['#ff4a2a','#ffb03a'],1.8,.1,22)}}L.eb=[];sfx('boom')}
 
 /* ---------- JOGADOR ---------- */
-function hurt(d,sx){const p=P;if(p.inv>0||p.dead||G.train)return;p.hp-=d;p.inv=UN().shield?150:100;p.kx=(p.x<sx?-1:1)*3.2;p.vy=-3;p.onG=false;G.noHit=false;G.combo=0;L.shake=8;L.flash=6;L.flashC='#f22';sfx('hurt');spawnP(p.x,p.y-12,10,['#ffe9a8','#fff'],1.8,.1,24);if(p.hp<=0){p.hp=0;p.dead=1;p.vy=0;p.onG=false;p.flap=2;L.eb=[];sfx('unlock')}}
+function hurt(d,sx){const p=P;if(p.inv>0||p.dead||G.train)return;d=d>0?d:1;if(!(p.hp>=0))p.hp=p.maxhp;p.hp-=d;p.inv=UN().shield?150:100;p.kx=(p.x<sx?-1:1)*3.2;p.vy=-3;p.onG=false;G.noHit=false;G.combo=0;L.shake=8;L.flash=6;L.flashC='#f22';sfx('hurt');spawnP(p.x,p.y-12,10,['#ffe9a8','#fff'],1.8,.1,24);if(p.hp<=0){p.hp=0;p.dead=1;p.vy=0;p.onG=false;p.flap=2;L.eb=[];sfx('unlock')}}
 function ascendRestart(){G.asc=(G.asc||0)+1;G.score=G.ps0;G.keepAsc=1;startPhase(G.phase);L.flash=18;L.flashC='#fff'}
 function loseLife(){G.lives--;if(G.lives<0){gameOver();return}const p=P;p.hp=p.maxhp;p.dead=0;p.inv=160;p.vy=0;p.y=GY;p.kx=0;p.mana=Math.max(p.mana,4);L.en.forEach(e=>{if(Math.abs(e.x-p.x)<110)e.dead=1});L.eb=[]}
 function swordHit(){const p=P,hb={x:p.x+p.face*17,y:p.y+2,w:36,h:30},d=(UN().flame?4:3)+(UN().divine?1:0);

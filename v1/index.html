@@ -113,7 +113,7 @@ function startLevel(ph,train){L=createLevel(ph,train);P=newPlayer();G.phase=ph;G
  else for(let x=360;x<L.len-480;x+=ri(240,380))L.pl.push({x,y:GY-ri(36,56),w:ri(44,72)})}
 const sch=(f,fn)=>L.sch.push({t:f,fn});
 function spawnP(x,y,n,cols,spd,g,life){for(let i=0;i<n;i++){const a=rnd(0,6.283),s=rnd(.3,1)*spd;L.pt.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-.4,g:g||0,life:life+ri(0,8),max:life+8,c:cols[ri(0,cols.length-1)],s:Math.random()<.3?2:1})}}
-const shoot=(x,y,vx,vy,o)=>L.eb.push(Object.assign({x,y,vx,vy,r:3,g:0,life:420,c:'#ff7a1a'},o||{}));
+const shoot=(x,y,vx,vy,o)=>L.eb.push(Object.assign({x,y,vx,vy,r:3,g:0,life:420,c:'#ff7a1a',dmg:1},o||{}));
 
 /* ---------- INIMIGOS ---------- */
 const ET={imp:{w:10,h:14,hp:1,pts:100},bat:{w:12,h:10,hp:1,pts:150},brute:{w:18,h:26,hp:5,pts:400},spit:{w:14,h:16,hp:3,pts:300},wraith:{w:12,h:18,hp:2,pts:250}};
