@@ -1,7 +1,7 @@
 {
   "name": "Dante Hell",
   "short_name": "Dante Hell",
-  "description": "Anjo guerreiro desce pelos cinco círculos do Inferno. Jogo de ação 16-bit.",
+  "description": "Anjo guerreiro desce pelos nove círculos do Inferno. Jogo de ação 16-bit.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
